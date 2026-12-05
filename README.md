@@ -4,12 +4,22 @@ WinUI 3 / Windows App SDK library for viewing and editing PowerPoint presentatio
 
 ## Layout
 
-- `src/PptxView` - the library
-  - `Model/` framework-independent presentation model (EMU units)
+- `src/PptxView.Core` - plain `net8.0`, no UI dependencies (builds and tests on any OS)
+  - `Model/` presentation model (EMU units)
   - `IO/PptxReader.cs` own OOXML reader (no third-party packages)
+  - `IO/PptxWriter.cs` writer that preserves everything it does not edit
+- `src/PptxView` - the WinUI 3 library (references Core)
   - `Rendering/SlideRenderer.cs` Win2D slide drawing
-  - `PptxViewControl.cs` the control: load, navigate, select, drag shapes
-- `src/PptxView.Sample` - small app to open a .pptx and flip through slides
+  - `PptxViewControl.cs` the control: load, save, navigate, select, move, resize, edit text
+- `src/PptxView.Sample` - small app to open a .pptx, edit it and save it
+- `src/PptxView.Tests` - xUnit tests for the reader and writer; they build a PPTX in memory, no fixtures needed
+  (`dotnet test src/PptxView.Tests` works on Windows, Linux and macOS)
+
+## Using the control
+
+Click to select, drag to move, drag the eight grips to resize, arrow keys to nudge (Shift = 10x),
+Delete to remove, double-click / F2 / Enter to edit text in place (Ctrl+Enter or clicking away commits, Esc cancels).
+Rotated shapes can be moved and edited but not resized yet.
 
 ## Build
 
@@ -27,5 +37,5 @@ editing only the affected shape elements, so unknown parts (themes, masters, cha
 unchanged. Supported edits: move/resize/rotate, text changes (`Shape.SetText`, `PptxViewControl.SetSelectedText`), delete shape.
 Not yet written back: new shapes, slide add/remove/reorder, geometry changes to shapes inside groups.
 
-Not yet: interactive text editing, resize/rotate handles, undo/redo, bullets and indents, tables, charts, SmartArt,
+Not yet: rotate handle, per-run formatting while editing, undo/redo, bullets and indents, tables, charts, SmartArt,
 gradients (first stop only), EMF/WMF images, custom geometry, shape styles (`p:style`), flips, PPT (binary) reader.

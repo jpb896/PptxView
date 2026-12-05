@@ -18,4 +18,8 @@
     <PackageReference Include="Microsoft.Graphics.Win2D" Version="1.3.0" />
   </ItemGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\PptxView.Core\PptxView.Core.csproj" />
+  </ItemGroup>
+
 </Project>
